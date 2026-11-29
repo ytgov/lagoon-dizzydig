@@ -10190,16 +10190,16 @@
         },
         {
             "name": "ytgov/lagoon-boutique-base-image",
-            "version": "v11.3.3",
+            "version": "v11.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ytgov/lagoon-boutique-base-image.git",
-                "reference": "5f623b97fbd3db9b9a5c3828890a3b347d6f4a0f"
+                "reference": "9adff418a4691601385f23cc3ccbb7a3e191adf7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ytgov/lagoon-boutique-base-image/zipball/5f623b97fbd3db9b9a5c3828890a3b347d6f4a0f",
-                "reference": "5f623b97fbd3db9b9a5c3828890a3b347d6f4a0f",
+                "url": "https://api.github.com/repos/ytgov/lagoon-boutique-base-image/zipball/9adff418a4691601385f23cc3ccbb7a3e191adf7",
+                "reference": "9adff418a4691601385f23cc3ccbb7a3e191adf7",
                 "shasum": ""
             },
             "require": {
@@ -10302,10 +10302,10 @@
             "support": {
                 "docs": "https://www.drupal.org/docs/user_guide/en/index.html",
                 "chat": "https://www.drupal.org/node/314178",
-                "source": "https://github.com/ytgov/lagoon-boutique-base-image/tree/v11.3.3",
+                "source": "https://github.com/ytgov/lagoon-boutique-base-image/tree/v11.3.4",
                 "issues": "https://github.com/ytgov/lagoon-boutique-base-image/issues"
             },
-            "time": "2026-11-29T16:08:07+00:00"
+            "time": "2026-11-29T17:52:54+00:00"
         }
     ],
     "packages-dev": [
