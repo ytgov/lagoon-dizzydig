@@ -19,6 +19,7 @@ display:
         progress:
           label: Progression
         word_count:
+          label: Mot
           separator: ', '
         tags_count:
           label: Étiquettes
