@@ -1,9 +1,10 @@
-{# Full width, just above the footer: the feedback link. #}
-{% set pre_footer = page.pre_footer|render %}
-{% if pre_footer|trim %}
+{# The feedback link (yg_feedback): the detailed one full width above the
+   footer; the minimal one under the copyright, below. #}
+{% set feedback = page.footer_feedback|render %}
+{% if feedback|trim and not feedback_minimal %}
   <div class="pre-footer">
     <div class="container">
-      {{ pre_footer }}
+      {{ feedback }}
     </div>
   </div>
 {% endif %}
@@ -40,6 +41,9 @@
         </nav>
         <div class="site-desc-wrap navbar-right">
           <p class="site-desc">© {{ "now"|date("Y") }} <a href="{{ path('<front>') }}">{{ "Government of Yukon"|t }}</a></p>
+          {% if feedback|trim and feedback_minimal %}
+            {{ feedback }}
+          {% endif %}
         </div>
       </div>
     </div>

@@ -18,7 +18,7 @@ regions:
   sidebar_first: 'Sidebar first'
   sidebar_second: 'Sidebar second'
   post_content: 'Post content'
-  pre_footer: 'Pre footer'
+  footer_feedback: 'Footer - Feedback (detailed above the footer, minimal under the copyright)'
   footer_logo: Footer - Logo
   footer_menu: Footer - Menu
   footer_legal: Footer - Legal notice

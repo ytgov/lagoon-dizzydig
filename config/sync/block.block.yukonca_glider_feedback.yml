@@ -8,7 +8,7 @@ dependencies:
     - yukonca_glider
 id: yukonca_glider_feedback
 theme: yukonca_glider
-region: pre_footer
+region: footer_feedback
 weight: 0
 provider: null
 plugin: yg_feedback_link

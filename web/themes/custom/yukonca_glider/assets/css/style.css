@@ -931,9 +931,11 @@ input.btn {
   padding-bottom: 0;
 }
 
-/* The feedback link (yg_feedback) in the pre_footer region, just above the
-   footer: dark text on white, as in the Feedback as a service instructions,
-   with the site's link colour and the footer's blue for the dialog. */
+/* The feedback link (yg_feedback). Detailed: in .pre-footer, full width
+   just above the footer, dark text on white with the site's link colour.
+   Minimal: under the copyright in the footer's right-hand column,
+   left-aligned with it, white and underlined. The dialog uses the
+   footer's blue either way. */
 .pre-footer {
   padding: 24px 0;
   border-top: 1px solid #e3e3e3;
@@ -956,4 +958,27 @@ input.btn {
     padding: 16px 0;
     --yg-feedback-icon-size: 32px;
   }
+}
+footer[role=contentinfo] .site-desc-wrap .site-desc {
+    margin-bottom: 0;
+}
+footer[role=contentinfo] .site-desc-wrap .region-footer-feedback {
+    --yg-feedback-color: #ffffff;
+    --yg-feedback-dialog-accent: #0d3e4f;
+    font-size: 14px;
+    line-height: 1.4;
+    /* The copyright's 50px line height leaves room enough above. */
+    margin-top: -12px;
+    padding-bottom: 15px;
+}
+footer[role=contentinfo] .site-desc-wrap .yg-feedback__link {
+    color: #ffffff;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+footer[role=contentinfo] .site-desc-wrap .yg-feedback__link:hover,
+footer[role=contentinfo] .site-desc-wrap .yg-feedback__link:focus {
+    color: #ffffff;
+    text-decoration-thickness: 2px;
 }

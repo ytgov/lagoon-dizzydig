@@ -6,6 +6,7 @@
  */
 
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
@@ -555,10 +556,19 @@ function yukonca_glider_preprocess_node__documents(&$variables) {
 }
 
 /**
- * Implements template_proprocess_page().
+ * Implements template_preprocess_page().
  */
 function yukonca_glider_preprocess_page(&$variables) {
-  
+  // Where the footer template puts the feedback link (yg_feedback): the
+  // minimal link under the copyright, the detailed one above the footer.
+  $variables['feedback_minimal'] = FALSE;
+  if (\Drupal::moduleHandler()->moduleExists('yg_feedback')) {
+    $config = \Drupal::config('yg_feedback.settings');
+    $variables['feedback_minimal'] = $config->get('style') === 'minimal';
+    CacheableMetadata::createFromRenderArray($variables)
+      ->addCacheableDependency($config)
+      ->applyTo($variables);
+  }
 }
 
 /**
