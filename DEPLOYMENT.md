@@ -13,8 +13,18 @@ covers what's specific to this site, starting with its first installation.
 
 ## Requirements
 
-- PHP 8.4 (the locked Symfony 8 packages need it), with its own PHP-FPM pool
-  and Composer 2 for PHP 8.4.
+- PHP 8.4 (the locked Symfony 8 packages need it), with its own PHP-FPM pool,
+  and a current Composer 2 (the lock is written by Composer 2.11; older
+  releases print deprecation notices on PHP 8.4).
+- PHP extensions, for both the CLI and FPM: `gd` (Drupal core; Composer
+  refuses to install without it), `pdo_mysql` (the database; Composer doesn't
+  check it, Drupal fails without it), `apcu` (recommended), plus the usual
+  `curl`, `dom`, `intl`, `mbstring`, `opcache`, `xml`, `xmlwriter` and `zip`.
+  On Ubuntu: `php8.4-gd`, `php8.4-mysql`, `php8.4-apcu`, then restart
+  `php8.4-fpm`.
+- `drush84`, a wrapper like the servers' `drush74` and `drush81` that runs
+  the site's `vendor/bin/drush` with `PATH` starting at a directory whose
+  `php` is a link to `/usr/bin/php8.4`.
 - MariaDB 10.11 or later, an empty database and a user for it.
 - Apache with `AllowOverride All` for the web root (`web/`), which holds
   Drupal's `.htaccess`.
@@ -42,8 +52,10 @@ asks. As `deploy`, in the site's directory under `/var/www/`:
    composer install --no-dev --optimize-autoloader
    ```
 
-   Use the PHP 8.4 Composer command. Drush is `vendor/bin/drush`, run with
-   PHP 8.4.
+   Use the PHP 8.4 Composer command (`composer2-84`). Run Drush as
+   `drush84`: the site's own `vendor/bin/drush` with PHP 8.4 first on
+   `PATH`, so Drush's subprocesses use it too (see Requirements). Plain
+   `drush` runs the server's default PHP and fails the platform check.
 
 2. **Settings.** Copy `web/sites/default/example.settings.local.php` to
    `web/sites/default/settings.local.php` (mode 640) and fill in:
@@ -58,7 +70,7 @@ asks. As `deploy`, in the site's directory under `/var/www/`:
 3. **Database.**
 
    ```bash
-   gunzip -c ~/dsdg-<stamp>.sql.gz | vendor/bin/drush sql:cli
+   gunzip -c ~/dsdg-<stamp>.sql.gz | drush84 sql:cli
    ```
 
 4. **Files.** The archive holds `web/sites/default/files/` and `private/`:
@@ -72,13 +84,13 @@ asks. As `deploy`, in the site's directory under `/var/www/`:
 5. **Drupal.**
 
    ```bash
-   vendor/bin/drush cr
-   vendor/bin/drush updb -y
-   vendor/bin/drush cim -y
-   vendor/bin/drush locale:check && vendor/bin/drush locale:update
-   vendor/bin/drush cim -y
-   vendor/bin/drush cst
-   vendor/bin/drush cr
+   drush84 cr
+   drush84 updb -y
+   drush84 cim -y
+   drush84 locale:check && drush84 locale:update
+   drush84 cim -y
+   drush84 cst
+   drush84 cr
    ```
 
    `cst` must report no differences. `locale:update` imports the theme's and
@@ -89,7 +101,7 @@ asks. As `deploy`, in the site's directory under `/var/www/`:
    others:
 
    ```
-   */15 * * * * cd /var/www/<site> && vendor/bin/drush cron --uri=https://guide.test.yukon.ca >/dev/null 2>&1
+   */15 * * * * cd /var/www/<site> && /usr/local/bin/drush84 cron --uri=https://guide.test.yukon.ca >/dev/null 2>&1
    ```
 
 7. **Yukon SSO.** Ask the MyYukon team for a UAT client with this redirect
@@ -101,7 +113,7 @@ asks. As `deploy`, in the site's directory under `/var/www/`:
 
    Put its client ID, client secret and the authorization, token and
    userinfo endpoints in the five `OIDC_*` lines of `settings.local.php`,
-   then `vendor/bin/drush cr`. With all five set, the login page shows only
+   then `drush84 cr`. With all five set, the login page shows only
    "Log in with MyYukon"; with any of them empty, it shows the password
    form. Staff accounts were migrated without passwords and are matched by
    email address when they sign in.
@@ -110,7 +122,7 @@ asks. As `deploy`, in the site's directory under `/var/www/`:
    nobody knows. Get a one-time login link from the server:
 
    ```bash
-   vendor/bin/drush user:login --uri=https://guide.test.yukon.ca
+   drush84 user:login --uri=https://guide.test.yukon.ca
    ```
 
    Then give staff their roles (editor, publisher, translator,
@@ -124,7 +136,7 @@ asks. As `deploy`, in the site's directory under `/var/www/`:
 ## Later deployments
 
 Follow the wiki's typical deployment procedure. For this site, step 9 (theme
-assets) has nothing to build, and add `drush locale:check && drush
+assets) has nothing to build, and add `drush84 locale:check && drush84
 locale:update` before the final `cr` when a release changes translations.
 
 ## Refreshing UAT content from D7
