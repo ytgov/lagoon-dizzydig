@@ -72,6 +72,40 @@ ddev drush migrate:rollback --tag=dsdg
 production files archive (`bean/highlight/file/*`), so `dsdg_file` always
 reports 2 failures.
 
+## Rebuilding for a server
+
+`scripts/rebuild.sh` builds the whole site from scratch with a D7 dump and
+exports it for UAT (and later PROD); see the site's `DEPLOYMENT.md`. It
+replaces the local database, after a `ddev snapshot`:
+
+```bash
+web/modules/custom/dsdg_migrate/scripts/rebuild.sh \
+  --sql guide-yukon-ca-prd-<stamp>.sql.gz --files guide-yukon-ca-prd-<stamp>-files.tgz
+```
+
+It loads the dump and files, installs the site from `config/sync`, runs every
+migration, imports interface translations, indexes search, prints counts to
+compare with D7, uninstalls the migration modules (a server doesn't have
+them) and checks the configuration still matches `config/sync`. Then it
+writes, to `~/dsdg-exports` (or `--out DIR`, outside the repository: they
+hold staff names and emails):
+
+- `dsdg-<stamp>.sql.gz`: the database, with cache, session and log tables as
+  structure only;
+- `dsdg-<stamp>-files.tgz`: `web/sites/default/files` and `private/`
+  (without `private/d7`), to extract in the site root;
+- `dsdg-<stamp>.log`: every command's output, including each migration's
+  messages, which the uninstall deletes from the database.
+
+The `admin` account gets a random password that isn't shown: use
+`drush user:login`. A run takes about three minutes. With the 2026-12-08
+dump: 30 users, 278 English and 210 French pages (471 published), 3,249
+revisions (15 pending), 19 categories, 206 files, 270 menu links, 528
+aliases, 488 search items.
+
+To migrate again locally afterwards, run the script again, or follow Setup
+step 5 to re-enable the modules on an existing site.
+
 ## What it migrates
 
 | Migration | From D7 | To D11 |
