@@ -1,0 +1,20 @@
+uuid: 1f0ce0b5-8bf1-43c5-a97c-5dd546ef8b16
+langcode: en
+status: true
+dependencies:
+  module:
+    - yg_feedback
+  theme:
+    - yukonca_glider
+id: yukonca_glider_feedback
+theme: yukonca_glider
+region: pre_footer
+weight: 0
+provider: null
+plugin: yg_feedback_link
+settings:
+  id: yg_feedback_link
+  label: 'YG Feedback as a Service link'
+  label_display: '0'
+  provider: yg_feedback
+visibility: {  }

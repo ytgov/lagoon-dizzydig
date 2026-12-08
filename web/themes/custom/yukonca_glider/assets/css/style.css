@@ -930,3 +930,30 @@ input.btn {
   margin-bottom: 11.5px;
   padding-bottom: 0;
 }
+
+/* The feedback link (yg_feedback) in the pre_footer region, just above the
+   footer: dark text on white, as in the Feedback as a service instructions,
+   with the site's link colour and the footer's blue for the dialog. */
+.pre-footer {
+  padding: 24px 0;
+  border-top: 1px solid #e3e3e3;
+  --yg-feedback-color: #323232;
+  --yg-feedback-font-size: 14px;
+  --yg-feedback-title-font-size: 15px;
+  --yg-feedback-icon-size: 40px;
+  --yg-feedback-dialog-accent: #0d3e4f;
+}
+.pre-footer .yg-feedback__link {
+  color: #00818f;
+  text-decoration: underline;
+}
+.pre-footer .yg-feedback__link:hover,
+.pre-footer .yg-feedback__link:focus {
+  color: #00454e;
+}
+@media (max-width: 480px) {
+  .pre-footer {
+    padding: 16px 0;
+    --yg-feedback-icon-size: 32px;
+  }
+}

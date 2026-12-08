@@ -1,3 +1,12 @@
+{# Full width, just above the footer: the feedback link. #}
+{% set pre_footer = page.pre_footer|render %}
+{% if pre_footer|trim %}
+  <div class="pre-footer">
+    <div class="container">
+      {{ pre_footer }}
+    </div>
+  </div>
+{% endif %}
 <footer role="contentinfo" id="wb-info">
   
   <div class="container">
