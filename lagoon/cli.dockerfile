@@ -1,4 +1,4 @@
-FROM ghcr.io/ytgov/lagoon-boutique-base-image-cli:11.3.5
+FROM ghcr.io/ytgov/lagoon-boutique-base-image-cli:11.4.0
 
 COPY composer.* /app/
 RUN COMPOSER_MEMORY_LIMIT=-1 composer install --no-dev
