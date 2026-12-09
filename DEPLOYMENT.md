@@ -136,8 +136,20 @@ asks. As `deploy`, in the site's directory under `/var/www/`:
 ## Later deployments
 
 Follow the wiki's typical deployment procedure. For this site, step 9 (theme
-assets) has nothing to build, and add `drush84 locale:check && drush84
-locale:update` before the final `cr` when a release changes translations.
+assets) has nothing to build, and after `cim` always run:
+
+```bash
+drush84 locale:check && drush84 locale:update
+drush84 cim -y
+drush84 cst
+```
+
+Installing a module or updating a contrib one makes Drupal re-apply its stored
+French interface translations to configuration, and the server's copy may be
+older than the strings in `config/sync`: then `cst` lists French
+configuration as different right after `cim`. `locale:update` fetches the
+current translations, and the second `cim` puts back anything it changed.
+`cst` must report no differences.
 
 ## Refreshing UAT content from D7
 
