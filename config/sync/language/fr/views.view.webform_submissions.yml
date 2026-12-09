@@ -23,8 +23,10 @@ display:
             offset_label: Décalage
       fields:
         sid:
+          label: '#'
           separator: ', '
         in_draft:
+          label: Brouillon
           separator: ', '
         created:
           label: Créé
@@ -49,10 +51,13 @@ display:
         webform_submission_bulk_form:
           action_title: Action
         sid:
+          label: '#'
           separator: ', '
         in_draft:
+          label: Brouillon
           separator: ', '
         sticky:
+          label: 'Épinglé (en haut des listes)'
           separator: ', '
         locked:
           label: Verrouillé
@@ -69,6 +74,12 @@ display:
         operations:
           label: Actions
       filters:
+        in_draft:
+          expose:
+            label: 'Est un brouillon'
+        sticky:
+          expose:
+            label: 'Épinglé (en haut des listes)'
         locked:
           expose:
             label: Verrouillé
@@ -78,10 +89,13 @@ display:
         webform_submission_bulk_form:
           action_title: Action
         sid:
+          label: '#'
           separator: ', '
         in_draft:
+          label: Brouillon
           separator: ', '
         sticky:
+          label: 'Épinglé (en haut des listes)'
           separator: ', '
         locked:
           label: Verrouillé
@@ -102,6 +116,12 @@ display:
           label: Actions
           text: modifier
       filters:
+        in_draft:
+          expose:
+            label: 'Est un brouillon'
+        sticky:
+          expose:
+            label: 'Épinglé (en haut des listes)'
         locked:
           expose:
             label: Verrouillé
@@ -109,10 +129,13 @@ display:
     display_options:
       fields:
         sid:
+          label: '#'
           separator: ', '
         in_draft:
+          label: Brouillon
           separator: ', '
         sticky:
+          label: 'Épinglé (en haut des listes)'
           separator: ', '
         locked:
           label: Verrouillé
@@ -130,6 +153,12 @@ display:
           label: Actions
           text: voir
       filters:
+        in_draft:
+          expose:
+            label: 'Est un brouillon'
+        sticky:
+          expose:
+            label: 'Épinglé (en haut des listes)'
         locked:
           expose:
             label: Verrouillé

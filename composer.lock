@@ -1180,23 +1180,24 @@
         },
         {
             "name": "drupal/admin_toolbar",
-            "version": "3.6.3",
+            "version": "3.8.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/admin_toolbar.git",
-                "reference": "3.6.3"
+                "reference": "3.8.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/admin_toolbar-3.6.3.zip",
-                "reference": "3.6.3",
-                "shasum": "9dfd1088a96464237998c3606b63c2d71644a1bf"
+                "url": "https://ftp.drupal.org/files/projects/admin_toolbar-3.8.0.zip",
+                "reference": "3.8.0",
+                "shasum": "f77316291652279495532b2d08b23aac8f986772"
             },
             "require": {
-                "drupal/core": "^9.5 || ^10 || ^11",
+                "drupal/core": "^10.3 || ^11 || ^12",
                 "drupal/toolbar": "*"
             },
             "conflict": {
+                "drupal/automatic_updates": "<4",
                 "drupal/project_browser": "<2.1.0"
             },
             "require-dev": {
@@ -1205,8 +1206,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.6.3",
-                    "datestamp": "1767318997",
+                    "version": "3.8.0",
+                    "datestamp": "1796768858",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -1271,7 +1272,7 @@
                 "source": "https://git.drupalcode.org/project/admin_toolbar",
                 "issues": "https://www.drupal.org/project/issues/admin_toolbar"
             },
-            "published-time": "2025-12-30T20:41:04+00:00"
+            "published-time": "2026-12-08T22:27:17+00:00"
         },
         {
             "name": "drupal/allowed_formats",
@@ -4002,6 +4003,10 @@
             ],
             "description": "Adds an ability to perform bulk operations on selected entities from view results. Provides an API to create such operations.",
             "homepage": "https://www.drupal.org/project/views_bulk_operations",
+            "keywords": [
+                "Actively maintained",
+                "Administration tools"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/views_bulk_operations",
                 "issues": "https://www.drupal.org/project/issues/views_bulk_operations?version=any_4.",
@@ -4084,17 +4089,17 @@
         },
         {
             "name": "drupal/webform",
-            "version": "6.3.1",
+            "version": "6.3.2",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/webform.git",
-                "reference": "6.3.1"
+                "reference": "6.3.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/webform-6.3.1.zip",
-                "reference": "6.3.1",
-                "shasum": "f737cb4e614df7f54b9bb77fe40109e7abab789b"
+                "url": "https://ftp.drupal.org/files/projects/webform-6.3.2.zip",
+                "reference": "6.3.2",
+                "shasum": "0109781672699a81ac30ddc8ab2d500050e6fed5"
             },
             "require": {
                 "drupal/core": "^10.3 || ^11.0"
@@ -4140,8 +4145,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "6.3.1",
-                    "datestamp": "1790179518",
+                    "version": "6.3.2",
+                    "datestamp": "1796837556",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -4193,7 +4198,7 @@
                 "docs": "https://www.drupal.org/docs/8/modules/webform",
                 "forum": "https://drupal.stackexchange.com/questions/tagged/webform"
             },
-            "published-time": "2026-09-23T14:56:04+00:00"
+            "published-time": "2026-12-09T17:30:35+00:00"
         },
         {
             "name": "drush/drush",
@@ -4635,16 +4640,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.4",
+            "version": "7.17.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3"
+                "reference": "e69909f90dfeee0bd3e170057b18e0e82df030dc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
-                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/e69909f90dfeee0bd3e170057b18e0e82df030dc",
+                "reference": "e69909f90dfeee0bd3e170057b18e0e82df030dc",
                 "shasum": ""
             },
             "require": {
@@ -4743,7 +4748,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.4"
+                "source": "https://github.com/guzzle/guzzle/tree/7.17.5"
             },
             "funding": [
                 {
@@ -4759,8 +4764,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-07T03:06:33+00:00",
-            "published-time": "2026-12-07T03:08:09+00:00"
+            "time": "2026-12-09T17:49:47+00:00",
+            "published-time": "2026-12-09T17:58:02+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -10207,16 +10212,16 @@
         },
         {
             "name": "ytgov/lagoon-boutique-base-image",
-            "version": "v11.4.0",
+            "version": "v11.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ytgov/lagoon-boutique-base-image.git",
-                "reference": "c7a97aaa942136bdbee61838d811ac0b3d6b849a"
+                "reference": "a5cddee98f0177aefe2c38bf4e580506d06e1e12"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ytgov/lagoon-boutique-base-image/zipball/c7a97aaa942136bdbee61838d811ac0b3d6b849a",
-                "reference": "c7a97aaa942136bdbee61838d811ac0b3d6b849a",
+                "url": "https://api.github.com/repos/ytgov/lagoon-boutique-base-image/zipball/a5cddee98f0177aefe2c38bf4e580506d06e1e12",
+                "reference": "a5cddee98f0177aefe2c38bf4e580506d06e1e12",
                 "shasum": ""
             },
             "require": {
@@ -10258,6 +10263,7 @@
                 "drupal/webform": "^6.3.0-beta2",
                 "drush/drush": "^13",
                 "ext-simplexml": "*",
+                "ytgov/myyukon-drupal-login": "^1.0",
                 "ytgov/yg-drupal-feedback": "^1.0"
             },
             "conflict": {
@@ -10320,10 +10326,53 @@
             "support": {
                 "docs": "https://www.drupal.org/docs/user_guide/en/index.html",
                 "chat": "https://www.drupal.org/node/314178",
-                "source": "https://github.com/ytgov/lagoon-boutique-base-image/tree/v11.4.0",
+                "source": "https://github.com/ytgov/lagoon-boutique-base-image/tree/v11.5.0",
                 "issues": "https://github.com/ytgov/lagoon-boutique-base-image/issues"
             },
-            "time": "2026-12-07T20:02:12+00:00"
+            "time": "2026-12-08T23:47:13+00:00"
+        },
+        {
+            "name": "ytgov/myyukon-drupal-login",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ytgov/myyukon-drupal-login.git",
+                "reference": "98fdb21699922d2903fc55e7f01cc8e626856f6b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ytgov/myyukon-drupal-login/zipball/98fdb21699922d2903fc55e7f01cc8e626856f6b",
+                "reference": "98fdb21699922d2903fc55e7f01cc8e626856f6b",
+                "shasum": ""
+            },
+            "require": {
+                "composer/installers": "^2.0",
+                "drupal/core": "^11.3",
+                "drupal/openid_connect": "^3.0"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "installer-name": "myyukon_login"
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "MyYukon login standards for Government of Yukon Drupal sites: staff sign in with MyYukon only, with no password reset or JSON login.",
+            "homepage": "https://github.com/ytgov/myyukon-drupal-login",
+            "keywords": [
+                "OpenID Connect",
+                "Yukon",
+                "drupal",
+                "login"
+            ],
+            "support": {
+                "issues": "https://github.com/ytgov/myyukon-drupal-login/issues",
+                "security": "https://github.com/ytgov/myyukon-drupal-login/security/policy",
+                "source": "https://github.com/ytgov/myyukon-drupal-login"
+            },
+            "time": "2026-12-08T23:20:41+00:00",
+            "published-time": "2026-12-08T23:25:28+00:00"
         },
         {
             "name": "ytgov/yg-drupal-feedback",
