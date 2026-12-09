@@ -10212,16 +10212,16 @@
         },
         {
             "name": "ytgov/lagoon-boutique-base-image",
-            "version": "v11.5.0",
+            "version": "v11.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ytgov/lagoon-boutique-base-image.git",
-                "reference": "a5cddee98f0177aefe2c38bf4e580506d06e1e12"
+                "reference": "3ed0da8a651a620cfe2fac43d065307dfa85ceb9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ytgov/lagoon-boutique-base-image/zipball/a5cddee98f0177aefe2c38bf4e580506d06e1e12",
-                "reference": "a5cddee98f0177aefe2c38bf4e580506d06e1e12",
+                "url": "https://api.github.com/repos/ytgov/lagoon-boutique-base-image/zipball/3ed0da8a651a620cfe2fac43d065307dfa85ceb9",
+                "reference": "3ed0da8a651a620cfe2fac43d065307dfa85ceb9",
                 "shasum": ""
             },
             "require": {
@@ -10326,10 +10326,10 @@
             "support": {
                 "docs": "https://www.drupal.org/docs/user_guide/en/index.html",
                 "chat": "https://www.drupal.org/node/314178",
-                "source": "https://github.com/ytgov/lagoon-boutique-base-image/tree/v11.5.0",
+                "source": "https://github.com/ytgov/lagoon-boutique-base-image/tree/v11.5.1",
                 "issues": "https://github.com/ytgov/lagoon-boutique-base-image/issues"
             },
-            "time": "2026-12-08T23:47:13+00:00"
+            "time": "2026-12-09T21:48:08+00:00"
         },
         {
             "name": "ytgov/myyukon-drupal-login",
