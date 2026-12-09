@@ -89,7 +89,8 @@ other than the placeholder.
   "Force replace" (`force_replace`), so the password form doesn't show, not
   even with `?showcore`. A password login bypasses MyYukon's sign-in checks,
   and removing someone's MyYukon access wouldn't remove it.
-- **No password reset or JSON login.** The `yg_login` module turns off
+- **No password reset or JSON login.** The `myyukon_login` module (package
+  `ytgov/myyukon-drupal-login`, required by the base) turns off
   `/user/password` (the canary checks it returns 403) and the JSON login
   (`POST /user/login?_format=json`, which accepts a password whatever the
   login page shows; it exists whenever the serialization module is on), and
@@ -99,6 +100,6 @@ other than the placeholder.
   server, for a named administrator who normally signs in with MyYukon. It
   doesn't work for blocked accounts. Once named administrators can sign in,
   block the installer's account (`drush user:block admin`) on each server.
-- **Button text.** `yg_login` labels the button "Log in with MyYukon". Its
+- **Button text.** `myyukon_login` labels the button "Log in with MyYukon". Its
   French version is an interface translation of that string, set on each
   site.
