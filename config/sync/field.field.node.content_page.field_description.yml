@@ -6,7 +6,6 @@ dependencies:
     - field.storage.node.field_description
     - node.type.content_page
   module:
-    - allowed_formats
     - text
     - tmgmt_content
 third_party_settings:
