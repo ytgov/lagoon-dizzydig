@@ -16,6 +16,8 @@ display:
             format_custom_true: Actif
         roles_target_id:
           label: Rôles
+        created:
+          label: 'Membre depuis'
         access:
           label: 'Dernier accès'
         operations:

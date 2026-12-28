@@ -2316,6 +2316,10 @@
             ],
             "description": "Add Facets directly from Views as exposed filters.",
             "homepage": "https://www.drupal.org/project/facets",
+            "keywords": [
+                "Seeking co-maintainer(s)",
+                "Site search"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/facets"
             },
@@ -2486,7 +2490,7 @@
                 }
             ],
             "description": "Provides a file metadata plugin for EXIF image information.",
-            "homepage": "https://www.drupal.org/project/file_mdm",
+            "homepage": "https://classic.drupal.org/project/file_mdm",
             "keywords": [
                 "Actively maintained",
                 "Developer tools"
@@ -2525,7 +2529,7 @@
                 }
             ],
             "description": "Provides a file metadata plugin for TTF/OTF/WOFF font information.",
-            "homepage": "https://www.drupal.org/project/file_mdm",
+            "homepage": "https://classic.drupal.org/project/file_mdm",
             "keywords": [
                 "Actively maintained",
                 "Developer tools"
